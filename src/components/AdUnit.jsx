@@ -18,11 +18,13 @@ export default function AdUnit({
   className = '',
   style,
   label = 'Publicidade',
+  adsAllowed = false,
 }) {
   const insRef = useRef(null)
   const pushed = useRef(false)
 
-  const configured = Boolean(ADSENSE_CLIENT && slot)
+  // Só é considerado configurado se houver client + slot E consentimento.
+  const configured = Boolean(ADSENSE_CLIENT && slot && adsAllowed)
 
   // 'loading' -> anúncio ainda não resolvido; 'filled' -> tem anúncio;
   // 'unfilled' -> sem anúncio (bloco será ocultado).

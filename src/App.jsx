@@ -10,6 +10,8 @@ import RecipeEditor from './components/RecipeEditor.jsx'
 import ChartRenderer from './components/ChartRenderer.jsx'
 import Legend from './components/Legend.jsx'
 import AdUnit from './components/AdUnit.jsx'
+import CookieConsent from './components/CookieConsent.jsx'
+import { PrivacyPolicy, TermsOfUse, About } from './components/LegalPages.jsx'
 import { AD_SLOTS } from './lib/ads.js'
 
 export default function App() {
@@ -18,6 +20,12 @@ export default function App() {
   const [activeId, setActiveId] = useLocalStorage('cc.activeId', SEED_RECIPES[0]?.id || null)
   const [editing, setEditing] = useState(false)
   const [exporting, setExporting] = useState(false)
+
+  // 'app' | 'privacy' | 'terms' | 'about'
+  const [route, setRoute] = useState('app')
+  // null (sem decisão) | 'accepted' | 'rejected'
+  const [consent, setConsent] = useLocalStorage('cc.consent', null)
+  const adsAllowed = consent === 'accepted'
 
   const fileInputRef = useRef(null)
   const printRef = useRef(null)
@@ -149,7 +157,7 @@ export default function App() {
             onDelete={deleteRecipe}
             onAdd={addRecipe}
           />
-          <AdUnit slot={AD_SLOTS.sidebar} format="vertical" />
+          <AdUnit slot={AD_SLOTS.sidebar} format="vertical" adsAllowed={adsAllowed} />
         </div>
 
         <section className="flex flex-col gap-4">

@@ -1,3 +1,1 @@
-# Substitua pela linha exata fornecida no painel do Google AdSense.
-# Formato:
-# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+google.com, pub-8120601656018780, DIRECT, f08c47fec0942fa0
