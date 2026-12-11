@@ -124,6 +124,23 @@ export default function ChartRenderer({ source, height = 460 }) {
           ))}
         </g>
 
+        {/* Automatic stitch count per row */}
+        <g fill="currentColor" className="text-slate-500 dark:text-slate-300">
+          {layout.labels.map((label, i) => (
+            <text
+              key={`label-${i}`}
+              x={label.x}
+              y={label.y}
+              textAnchor={label.anchor}
+              fontSize="11"
+              fontWeight="700"
+              letterSpacing="0.02em"
+            >
+              {label.text}
+            </text>
+          ))}
+        </g>
+
         {/* Stitches */}
         <g>
           {layout.points.map((p, i) => (
