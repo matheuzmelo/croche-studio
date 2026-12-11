@@ -78,6 +78,67 @@ function Dim({ color }) {
   )
 }
 
+function Slst({ color }) {
+  // Ponto deslizado - círculo pequeno preenchido
+  return <circle cx="0" cy="0" r="3.5" fill={color} />
+}
+
+function Puff({ color }) {
+  // Pipoca - aglomerado de arcos ao redor do centro
+  return (
+    <g stroke={color} strokeWidth={STROKE} strokeLinecap="round" fill="none">
+      <path d="M-6 -3 Q-2 -9 2 -3" />
+      <path d="M6 -3 Q2 -9 -2 -3" />
+      <path d="M-6 3 Q-2 9 2 3" />
+      <path d="M6 3 Q2 9 -2 3" />
+      <circle cx="0" cy="0" r="2" fill={color} />
+    </g>
+  )
+}
+
+function Bobble({ color }) {
+  // Bolha - volume sugerido por traços verticais concêntricos
+  return (
+    <g stroke={color} strokeWidth={STROKE} strokeLinecap="round" fill="none">
+      <ellipse cx="0" cy="0" rx="6" ry="8" />
+      <path d="M-4 -6 Q0 -10 4 -6" />
+      <path d="M-4 -2 Q0 -6 4 -2" />
+      <path d="M-4 2 Q0 6 4 2" />
+      <path d="M-4 6 Q0 10 4 6" />
+    </g>
+  )
+}
+
+function Cluster({ color }) {
+  // Agrupamento - 4 traços curtos saindo do centro
+  return (
+    <g stroke={color} strokeWidth={STROKE} strokeLinecap="round">
+      <line x1="0" y1="-7" x2="0" y2="-3" />
+      <line x1="0" y1="3" x2="0" y2="7" />
+      <line x1="-7" y1="0" x2="-3" y2="0" />
+      <line x1="3" y1="0" x2="7" y2="0" />
+    </g>
+  )
+}
+
+function Shell({ color }) {
+  // Concha - leque de arcos concêntricos
+  return (
+    <g stroke={color} strokeWidth={STROKE} strokeLinecap="round" fill="none">
+      <path d="M-8 -4 Q0 -10 8 -4" />
+      <path d="M-7 0 Q0 -6 7 0" />
+      <path d="M-6 4 Q0 -2 6 4" />
+    </g>
+  )
+}
+
+function ChSpa({ color }) {
+  // Espaço de correntinha - oval vazio menor
+  return (
+    <ellipse cx="0" cy="0" rx="6" ry="3.5" fill="none" stroke={color} strokeWidth={STROKE} />
+  )
+}
+
 const RENDERERS = {
   corr: Corr,
   pbx: Pbx,
@@ -86,6 +147,12 @@ const RENDERERS = {
   pad: Pad,
   aum: Aum,
   dim: Dim,
+  slst: Slst,
+  puff: Puff,
+  bobble: Bobble,
+  cluster: Cluster,
+  shell: Shell,
+  chspa: ChSpa,
 }
 
 /**

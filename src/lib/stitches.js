@@ -44,8 +44,47 @@ export const STITCHES = {
     color: '#C98A1E', // amarelo escuro
     desc: 'V invertido (2 pontos juntos)',
   },
+  slst: {
+    code: 'slst',
+    name: 'Ponto Deslizado',
+    color: '#B5838D', // mauve
+    desc: 'Ponto baixíssimo (slip stitch)',
+  },
+  puff: {
+    code: 'puff',
+    name: 'Ponto Pipoca',
+    color: '#C084FC', // lilás
+    desc: 'Pipoca / puff stitch',
+  },
+  bobble: {
+    code: 'bobble',
+    name: 'Bolha',
+    color: '#F472B6', // pink vivo
+    desc: 'Bolha / bobble stitch',
+  },
+  cluster: {
+    code: 'cluster',
+    name: 'Agrupamento',
+    color: '#818CF8', // indigo claro
+    desc: 'Grupo de pontos (cluster)',
+  },
+  shell: {
+    code: 'shell',
+    name: 'Concha',
+    color: '#F59E0B', // âmbar
+    desc: 'Concha / leque de pontos',
+  },
+  chspa: {
+    code: 'chspa',
+    name: 'Espaço de Corr.',
+    color: '#E879F9', // fúcsia claro
+    desc: 'Espaço de correntinha (vazado)',
+  },
 }
 
-export const STITCH_ORDER = ['corr', 'pbx', 'pb', 'pa', 'pad', 'aum', 'dim']
+export const STITCH_ORDER = [
+  'corr', 'pbx', 'pb', 'pa', 'pad', 'aum', 'dim',
+  'slst', 'puff', 'bobble', 'cluster', 'shell', 'chspa',
+]
 
 export const KNOWN_CODES = Object.keys(STITCHES)

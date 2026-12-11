@@ -77,8 +77,9 @@ export function parseRecipe(text) {
 }
 
 function parseRowBody(body, rowIndex, errors) {
+  const expanded = expandRepeats(body, rowIndex, errors)
   const stitches = []
-  const tokens = body
+  const tokens = expanded
     .split(',')
     .map((t) => t.trim())
     .filter(Boolean)
@@ -102,4 +103,47 @@ function parseRowBody(body, rowIndex, errors) {
     }
   }
   return stitches
+}
+
+/**
+ * Expande grupos de repetição no formato "(2 pb, 1 aum) x 6" repetindo
+ * o conteúdo do grupo N vezes. Suporta "(...) x N" e "(...)xN".
+ *
+ * @param {string} body
+ * @param {number} rowIndex
+ * @param {string[]} errors
+ * @returns {string}
+ */
+function expandRepeats(body, rowIndex, errors) {
+  // Casa grupos como "(2 pb, 1 aum) x 6" ou "(2pb,1aum)x6"
+  const repeatRe = /\(\s*([^()]+?)\s*\)\s*x\s*(\d+)/gi
+  let result = body
+  let match
+
+  while ((match = repeatRe.exec(result)) !== null) {
+    const inner = match[1].trim()
+    const times = parseInt(match[2], 10)
+
+    if (!times || times < 1 || times > 100) {
+      errors.push(`CARR ${rowIndex}: repetição inválida "x${times}"`)
+      result = result.replace(match[0], inner)
+      continue
+    }
+
+    const pieces = inner
+      .split(',')
+      .map((t) => t.trim())
+      .filter(Boolean)
+
+    const expanded = []
+    for (let t = 0; t < times; t++) {
+      expanded.push(...pieces)
+    }
+
+    result = result.slice(0, match.index) + expanded.join(', ') + result.slice(match.index + match[0].length)
+    // Reinicia a busca do começo pois o tamanho da string mudou
+    repeatRe.lastIndex = 0
+  }
+
+  return result
 }
